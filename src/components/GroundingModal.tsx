@@ -59,11 +59,11 @@ export function GroundingModal() {
     >
       <div className="flex flex-col items-center py-6 text-center">
         <div
-          className="flex h-52 w-52 flex-col items-center justify-center rounded-full p-6 shadow-xl transition-all duration-700"
+          className="liquid-orb flex h-52 w-52 flex-col items-center justify-center p-6 transition-all duration-700"
           style={{
             background:
-              'radial-gradient(circle, color-mix(in srgb, var(--accent-zen) 25%, transparent), color-mix(in srgb, var(--accent-primary) 12%, transparent))',
-            border: '2px solid var(--accent-zen)'
+              'radial-gradient(circle at 35% 28%, color-mix(in oklab, var(--accent-zen) 32%, transparent), color-mix(in oklab, var(--accent-primary) 14%, transparent))',
+            border: '1.5px solid color-mix(in oklab, var(--accent-zen) 65%, white 35%)'
           }}
         >
           {isNumbered && (

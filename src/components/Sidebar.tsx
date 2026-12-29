@@ -34,12 +34,12 @@ export function Sidebar() {
 
   return (
     <aside className="flex flex-col gap-4 w-full lg:w-[360px] shrink-0">
-      {/* Mini Stats Card */}
-      <section className="surface-card rounded-2xl p-4">
+      {/* Liquid Glass Mini Stats Card */}
+      <section className="liquid-glass rounded-3xl p-4.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-6">
             <div>
-              <div className="text-2xl font-semibold leading-none">{todayMins}</div>
+              <div className="text-2xl font-semibold leading-none tabular-nums">{todayMins}</div>
               <div className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
                 min today
               </div>
@@ -47,7 +47,7 @@ export function Sidebar() {
             <div className="flex items-center gap-1.5">
               <Flame className="h-5 w-5" style={{ color: 'var(--accent-warm)' }} />
               <div>
-                <div className="text-2xl font-semibold leading-none">{streak}</div>
+                <div className="text-2xl font-semibold leading-none tabular-nums">{streak}</div>
                 <div className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
                   day streak
                 </div>
@@ -60,7 +60,7 @@ export function Sidebar() {
             onClick={() => setStatsExpanded((v) => !v)}
             aria-expanded={statsExpanded}
             aria-label="Toggle all-time stats"
-            className="rounded-lg p-1.5 transition hover:opacity-80 cursor-pointer"
+            className="liquid-pill flex h-8 w-8 items-center justify-center rounded-full cursor-pointer"
             style={{ color: 'var(--text-secondary)' }}
           >
             {statsExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
@@ -76,20 +76,20 @@ export function Sidebar() {
               <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
                 Total Sessions
               </div>
-              <div className="text-base font-semibold mt-0.5">{data.sessions.length}</div>
+              <div className="text-base font-semibold mt-0.5 tabular-nums">{data.sessions.length}</div>
             </div>
             <div>
               <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
                 All-Time Minutes
               </div>
-              <div className="text-base font-semibold mt-0.5">{totalMins}</div>
+              <div className="text-base font-semibold mt-0.5 tabular-nums">{totalMins}</div>
             </div>
           </div>
         )}
       </section>
 
       {/* Daily Quote */}
-      <section className="surface-card rounded-2xl p-4">
+      <section className="liquid-glass rounded-3xl p-4.5">
         <p className="text-sm italic leading-relaxed" style={{ color: 'var(--text-primary)' }}>
           “{quote.text}”
         </p>
@@ -99,8 +99,11 @@ export function Sidebar() {
       </section>
 
       {/* Mood-Based Recommendations */}
-      <section className="surface-card rounded-2xl p-4">
-        <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: 'var(--text-secondary)' }}>
+      <section className="liquid-glass rounded-3xl p-4.5">
+        <p
+          className="text-xs font-semibold uppercase tracking-wider mb-3"
+          style={{ color: 'var(--text-secondary)' }}
+        >
           How are you feeling?
         </p>
         <div className="grid grid-cols-3 gap-2">
@@ -111,11 +114,16 @@ export function Sidebar() {
                 key={id}
                 type="button"
                 onClick={() => applyMoodRecommendation(id)}
-                className="rounded-xl px-2.5 py-2 text-xs font-medium transition cursor-pointer"
+                className="rounded-full px-2.5 py-2 text-xs font-medium transition cursor-pointer"
                 style={{
-                  background: selected ? 'var(--accent-zen)' : 'var(--bg-secondary)',
-                  color: selected ? '#0d1117' : 'var(--text-primary)',
-                  border: `1px solid ${selected ? 'var(--accent-zen)' : 'var(--border-color)'}`
+                  background: selected
+                    ? 'var(--accent-zen)'
+                    : 'var(--glass-bg-subtle)',
+                  color: selected ? '#071512' : 'var(--text-primary)',
+                  border: `1px solid ${selected ? 'var(--accent-zen)' : 'var(--border-color)'}`,
+                  boxShadow: selected
+                    ? 'inset 0 1px 0 rgba(255,255,255,0.5), 0 6px 16px color-mix(in oklab, var(--accent-zen) 32%, transparent)'
+                    : 'inset 0 1px 0 var(--glass-specular-bottom)'
                 }}
               >
                 {cfg.label}
@@ -126,7 +134,7 @@ export function Sidebar() {
       </section>
 
       {/* Quick Soundscape & Breathing */}
-      <section className="surface-card rounded-2xl p-4 flex flex-col gap-3">
+      <section className="liquid-glass rounded-3xl p-4.5 flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <label
             htmlFor="quickAmbientSelect"
@@ -136,7 +144,7 @@ export function Sidebar() {
             <Volume2 className="h-4 w-4" />
             Ambient Sound
           </label>
-          <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
+          <span className="text-xs tabular-nums" style={{ color: 'var(--text-muted)' }}>
             {Math.round(data.settings.volume * 100)}%
           </span>
         </div>
@@ -149,7 +157,7 @@ export function Sidebar() {
             updateSettings({ ambientSound: next });
             previewAmbient(next);
           }}
-          className="zen-input w-full rounded-xl px-3 py-2 text-sm"
+          className="zen-input w-full rounded-2xl px-3.5 py-2.5 text-sm"
         >
           {AMBIENT_OPTIONS.map((opt) => (
             <option key={opt.id} value={opt.id}>
@@ -166,12 +174,8 @@ export function Sidebar() {
         <button
           type="button"
           onClick={() => setActiveModal('breathing')}
-          className="flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition hover:opacity-90 cursor-pointer"
-          style={{
-            background: 'var(--bg-secondary)',
-            border: '1px solid var(--border-color)',
-            color: 'var(--accent-secondary)'
-          }}
+          className="liquid-pill flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium cursor-pointer"
+          style={{ color: 'var(--accent-secondary)' }}
         >
           <Wind className="h-4 w-4" />
           Open Breathing Guide ({data.settings.breathingPattern})
@@ -179,7 +183,7 @@ export function Sidebar() {
       </section>
 
       {/* Intention Input */}
-      <section className="surface-card rounded-2xl p-4">
+      <section className="liquid-glass rounded-3xl p-4.5">
         <div className="flex items-center justify-between mb-2">
           <label
             htmlFor="intentionInput"
@@ -200,7 +204,7 @@ export function Sidebar() {
           maxLength={INPUT_LIMITS.INTENTION_MAX_CHARS}
           onChange={(e) => setIntention(e.target.value)}
           placeholder="Set your meditation intention..."
-          className="zen-input w-full rounded-xl px-3.5 py-2.5 text-sm"
+          className="zen-input w-full rounded-2xl px-3.5 py-2.5 text-sm"
         />
       </section>
     </aside>

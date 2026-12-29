@@ -104,11 +104,11 @@ export function BreathingModal() {
       <div className="flex flex-col items-center py-4">
         <div className="flex h-56 w-56 items-center justify-center">
           <div
-            className="flex h-40 w-40 flex-col items-center justify-center rounded-full text-center shadow-lg"
+            className="liquid-orb flex h-40 w-40 flex-col items-center justify-center text-center"
             style={{
               background:
-                'radial-gradient(circle, color-mix(in srgb, var(--accent-zen) 30%, transparent), color-mix(in srgb, var(--accent-primary) 14%, transparent))',
-              border: '2px solid var(--accent-zen)',
+                'radial-gradient(circle at 35% 28%, color-mix(in oklab, var(--accent-zen) 36%, transparent), color-mix(in oklab, var(--accent-primary) 16%, transparent))',
+              border: '1.5px solid color-mix(in oklab, var(--accent-zen) 70%, white 30%)',
               transform: `scale(${scale})`,
               transition: `transform ${phaseDuration}s ease-in-out`
             }}

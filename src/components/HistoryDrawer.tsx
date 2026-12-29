@@ -71,7 +71,7 @@ export function HistoryDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/55 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex justify-end bg-black/45 p-0 sm:p-3 backdrop-blur-md"
       onClick={(e) => {
         if (e.target === e.currentTarget) setActiveModal(null);
       }}
@@ -80,11 +80,7 @@ export function HistoryDrawer() {
         role="dialog"
         aria-modal="true"
         aria-label="Session History"
-        className="w-full max-w-md h-full overflow-y-auto p-6 flex flex-col gap-6 shadow-2xl"
-        style={{
-          background: 'var(--bg-secondary)',
-          borderLeft: '1px solid var(--border-color)'
-        }}
+        className="liquid-glass-elevated w-full max-w-md h-full overflow-y-auto p-6 sm:rounded-[28px] flex flex-col gap-6"
       >
         {/* Header */}
         <div className="flex items-center justify-between">

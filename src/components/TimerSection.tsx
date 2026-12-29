@@ -46,12 +46,13 @@ export function TimerSection() {
 
   return (
     <main className="flex flex-1 flex-col items-center justify-center py-6 px-4">
-      {/* Timer Ring */}
-      <div className="relative flex items-center justify-center w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
+      {/* Sculpted Liquid Glass Timer Orb */}
+      <div className="liquid-orb relative flex items-center justify-center w-68 h-68 sm:w-80 sm:h-80 lg:w-96 lg:h-96 p-3">
         <svg
-          className="h-full w-full -rotate-90 drop-shadow-lg"
+          className="h-full w-full -rotate-90"
           viewBox="0 0 200 200"
           aria-hidden="true"
+          style={{ filter: `drop-shadow(0 0 12px color-mix(in oklab, ${ringColor} 40%, transparent))` }}
         >
           <circle
             cx="100"
@@ -67,7 +68,7 @@ export function TimerSection() {
             r={radius}
             fill="none"
             stroke={ringColor}
-            strokeWidth="4.5"
+            strokeWidth="5"
             strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={dashOffset}
@@ -79,28 +80,32 @@ export function TimerSection() {
           <span
             data-testid="timer-display"
             aria-live="off"
-            className="text-5xl sm:text-6xl lg:text-7xl font-light tracking-wider tabular-nums"
+            className="text-5xl sm:text-6xl lg:text-7xl font-light tracking-tight tabular-nums"
           >
             {formatDurationClock(remaining)}
           </span>
           <span
             aria-live="polite"
-            className="mt-2 text-xs sm:text-sm uppercase tracking-[0.22em] font-medium"
-            style={{ color: 'var(--text-secondary)' }}
+            className="mt-2.5 rounded-full px-3 py-0.5 text-[11px] uppercase tracking-[0.22em] font-semibold"
+            style={{
+              background: 'var(--glass-bg-subtle)',
+              border: '1px solid var(--border-color)',
+              color: 'var(--text-secondary)'
+            }}
           >
             {statusLabel}
           </span>
         </div>
       </div>
 
-      {/* Primary Controls */}
+      {/* Liquid Glass Floating Controls */}
       <div className="mt-8 flex items-center gap-5">
         <button
           type="button"
           onClick={resetTimer}
           aria-label="Reset timer"
           title="Reset (R)"
-          className="surface-card flex h-13 w-13 items-center justify-center rounded-full transition hover:scale-105 cursor-pointer"
+          className="liquid-pill flex h-13 w-13 items-center justify-center rounded-full cursor-pointer"
           style={{ color: 'var(--text-secondary)' }}
         >
           <RotateCcw className="h-5 w-5" />
@@ -111,10 +116,7 @@ export function TimerSection() {
           onClick={toggleTimer}
           aria-label={isRunning ? 'Pause meditation' : 'Start meditation'}
           title={isRunning ? 'Pause (Space)' : 'Start (Space)'}
-          className="flex h-18 w-18 items-center justify-center rounded-full text-white shadow-xl transition hover:scale-105 active:scale-95 cursor-pointer"
-          style={{
-            background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-lotus))'
-          }}
+          className="liquid-btn-primary flex h-18 w-18 items-center justify-center rounded-full cursor-pointer"
         >
           {isRunning ? (
             <Pause className="h-7 w-7 fill-current" />
@@ -128,17 +130,17 @@ export function TimerSection() {
           onClick={() => setActiveModal('breathing')}
           aria-label="Open breathing guide"
           title="Breathing Guide"
-          className="surface-card flex h-13 w-13 items-center justify-center rounded-full transition hover:scale-105 cursor-pointer"
+          className="liquid-pill flex h-13 w-13 items-center justify-center rounded-full cursor-pointer"
           style={{ color: 'var(--text-secondary)' }}
         >
           <Wind className="h-5 w-5" />
         </button>
       </div>
 
-      {/* Single-Source Responsive Presets (hidden in focus mode) */}
+      {/* Single-Source Liquid Glass Segmented Preset Bar */}
       {!focusMode && (
-        <div className="mt-8 w-full max-w-md">
-          <div className="flex flex-wrap items-center justify-center gap-2">
+        <div className="mt-8 w-full max-w-md flex flex-col items-center">
+          <div className="liquid-pill inline-flex flex-wrap items-center justify-center gap-1 rounded-full p-1.5">
             {TIMER_CONFIG.PRESET_MINUTES.map((mins) => {
               const active = !showCustom && duration === mins * 60;
               return (
@@ -149,11 +151,15 @@ export function TimerSection() {
                     setDuration(mins * 60);
                     setShowCustom(false);
                   }}
-                  className="rounded-xl px-4 py-2 text-sm font-medium transition cursor-pointer"
+                  className="rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition cursor-pointer"
                   style={{
-                    background: active ? 'var(--accent-primary)' : 'var(--bg-card)',
-                    color: active ? '#fff' : 'var(--text-primary)',
-                    border: `1px solid ${active ? 'var(--accent-primary)' : 'var(--border-color)'}`
+                    background: active
+                      ? 'color-mix(in oklab, var(--accent-primary) 88%, white 12%)'
+                      : 'transparent',
+                    color: active ? '#ffffff' : 'var(--text-primary)',
+                    boxShadow: active
+                      ? 'inset 0 1px 0 rgba(255,255,255,0.45), 0 4px 14px color-mix(in oklab, var(--accent-primary) 42%, transparent)'
+                      : 'none'
                   }}
                 >
                   {mins} min
@@ -163,11 +169,10 @@ export function TimerSection() {
             <button
               type="button"
               onClick={() => setShowCustom((v) => !v)}
-              className="rounded-xl px-4 py-2 text-sm font-medium transition cursor-pointer"
+              className="rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition cursor-pointer"
               style={{
-                background: showCustom ? 'var(--accent-lotus)' : 'var(--bg-card)',
-                color: showCustom ? '#0d1117' : 'var(--text-primary)',
-                border: `1px solid ${showCustom ? 'var(--accent-lotus)' : 'var(--border-color)'}`
+                background: showCustom ? 'var(--accent-lotus)' : 'transparent',
+                color: showCustom ? '#0d1117' : 'var(--text-primary)'
               }}
             >
               Custom
@@ -177,7 +182,7 @@ export function TimerSection() {
           {showCustom && (
             <form
               onSubmit={handleApplyCustom}
-              className="surface-card mt-3 flex items-center justify-center gap-2 rounded-xl p-3"
+              className="liquid-glass mt-3 flex items-center justify-center gap-2 rounded-full px-4 py-2"
             >
               <input
                 type="number"
@@ -186,7 +191,7 @@ export function TimerSection() {
                 value={customMin}
                 onChange={(e) => setCustomMin(e.target.value)}
                 aria-label="Custom minutes"
-                className="zen-input w-20 rounded-lg px-3 py-1.5 text-center text-sm"
+                className="zen-input w-18 rounded-full px-3 py-1 text-center text-sm"
                 placeholder="Min"
               />
               <span style={{ color: 'var(--text-muted)' }}>:</span>
@@ -197,13 +202,12 @@ export function TimerSection() {
                 value={customSec}
                 onChange={(e) => setCustomSec(e.target.value)}
                 aria-label="Custom seconds"
-                className="zen-input w-20 rounded-lg px-3 py-1.5 text-center text-sm"
+                className="zen-input w-18 rounded-full px-3 py-1 text-center text-sm"
                 placeholder="Sec"
               />
               <button
                 type="submit"
-                className="rounded-lg px-4 py-1.5 text-sm font-semibold text-white cursor-pointer"
-                style={{ background: 'var(--accent-primary)' }}
+                className="liquid-btn-primary rounded-full px-4 py-1 text-xs font-semibold cursor-pointer"
               >
                 Set
               </button>
@@ -212,10 +216,10 @@ export function TimerSection() {
         </div>
       )}
 
-      {/* Active Intention Banner during meditation */}
+      {/* Active Intention Glass Pill during meditation */}
       {isRunning && intention.trim() && (
         <div
-          className="surface-card mt-8 flex items-center gap-2 rounded-full px-5 py-2.5 text-sm"
+          className="liquid-pill mt-8 flex items-center gap-2 rounded-full px-5 py-2.5 text-sm"
           style={{ color: 'var(--accent-lotus)' }}
         >
           <Sparkles className="h-4 w-4 shrink-0" />

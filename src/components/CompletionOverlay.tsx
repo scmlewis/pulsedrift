@@ -34,9 +34,9 @@ export function CompletionOverlay() {
       role="dialog"
       aria-modal="true"
       aria-label="Session Complete"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-lg"
     >
-      <div className="surface-card w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
+      <div className="liquid-glass-elevated w-full max-w-md max-h-[90vh] overflow-y-auto rounded-[32px] p-6 sm:p-8 text-center">
         <svg
           className="mx-auto h-16 w-16 animate-lotus"
           viewBox="0 0 100 100"

@@ -22,8 +22,8 @@ export function ToastContainer() {
         return (
           <div
             key={t.id}
-            className="surface-card pointer-events-auto flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm shadow-lg"
-            style={{ borderColor: accent }}
+            className="liquid-glass-elevated pointer-events-auto flex items-center justify-between gap-3 rounded-full px-5 py-3 text-sm"
+            style={{ borderColor: `color-mix(in oklab, ${accent} 50%, var(--glass-border))` }}
           >
             <span style={{ color: 'var(--text-primary)' }}>{t.message}</span>
             <button
