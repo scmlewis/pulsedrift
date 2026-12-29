@@ -240,7 +240,7 @@ async function playMantra(mantra, useChime = false) {
  */
 function stopMantraReminders() {
     if (state.timer.mantraIntervalId) {
-        clearInterval(state.timer.mantraIntervalId);
+        clearTimeout(state.timer.mantraIntervalId);
         state.timer.mantraIntervalId = null;
     }
 }

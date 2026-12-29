@@ -1,8 +1,8 @@
 # PulseDrift - Zen Meditation Timer
 
-A beautiful, zen-styled meditation timer with breathing exercises, ambient sounds, and mindfulness features. Built with vanilla JavaScript, responsive design, and Web Audio API.
+A modern, zen-styled meditation timer with breathing exercises, procedural Web Audio soundscapes, offline PWA support, and mindfulness tracking. Built with **Vite, TypeScript, React, Tailwind CSS v4, Zustand, and Web Audio API**.
 
-![PulseDrift](https://img.shields.io/badge/version-1.0.0-blue) ![License](https://img.shields.io/badge/license-MIT-green)
+![PulseDrift](https://img.shields.io/badge/version-2.0.0-blue) ![License](https://img.shields.io/badge/license-MIT-green)
 
 ## Features
 
@@ -108,9 +108,14 @@ A beautiful, zen-styled meditation timer with breathing exercises, ambient sound
 ## Installation & Deployment
 
 ### Local Development
-1. Clone the repository
-2. Open `index.html` in a browser
-3. No build process required!
+```bash
+npm install
+npm run dev          # Start Vite dev server
+npm run build        # Type-check and build production PWA bundle to dist/
+npm run preview      # Preview production build locally
+npm test             # Run Vitest unit and UI tests
+npm run lint         # Run ESLint across src/
+```
 
 ### Deployment Options
 
